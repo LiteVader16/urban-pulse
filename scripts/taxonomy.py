@@ -1,5 +1,5 @@
 """
-Urban Pulse — theme taxonomy and relevance lexicon.
+City Desk — theme taxonomy and relevance lexicon.
 
 This module is the classifier. There is no AI in the pipeline, so the quality of
 the whole site rests on these word lists. Two independent judgements are made
@@ -371,6 +371,12 @@ THEMES = {
         # 'report', 'analysis' and 'research' appear in almost every long-form
         # article ever written and tagged unrelated essays as Data & Mapping.
         "weak": ["data", "statistics"],
+    },
+    # Never matched by keyword. It is assigned by a source's "topic" field in
+    # sources.json, for sections followed for their form rather than subject.
+    "graphics": {
+        "label": "Visual Stories",
+        "family": "tech",
     },
 }
 

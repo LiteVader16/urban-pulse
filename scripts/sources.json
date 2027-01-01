@@ -1,5 +1,5 @@
 {
-  "_comment": "Feed registry for Urban Pulse. Every URL here was live-tested before inclusion. tier: ahmedabad | bengaluru | national | international. lean: left | centre-left | centre | centre-right | right | specialist. specialist=true lowers the urban-relevance threshold because the whole publication is already on-topic.",
+  "_comment": "Feed registry for City Desk. Every URL here was live-tested before inclusion. tier: ahmedabad | bengaluru | national | international. lean: left | centre-left | centre | centre-right | right | specialist. specialist=true lowers the urban-relevance threshold because the whole publication is already on-topic. topic=<theme id> carries the whole feed unfiltered under that theme.",
   "sources": [
     {
       "id": "toi-ahmedabad",
@@ -314,6 +314,17 @@
       "specialist": true
     },
     {
+      "id": "nyt-graphics",
+      "name": "The New York Times — Graphics",
+      "short": "NYT Graphics",
+      "url": "https://www.nytimes.com/svc/collections/v1/publish/https://www.nytimes.com/spotlight/graphics/rss.xml",
+      "site": "https://www.nytimes.com/spotlight/graphics",
+      "tier": "international",
+      "lean": "centre-left",
+      "specialist": false,
+      "topic": "graphics"
+    },
+    {
       "id": "atlantic",
       "name": "The Atlantic",
       "short": "The Atlantic",
@@ -459,16 +470,6 @@
       "short": "Smart Cities Dive",
       "url": "https://www.smartcitiesdive.com/feeds/news/",
       "site": "https://www.smartcitiesdive.com/",
-      "tier": "international",
-      "lean": "specialist",
-      "specialist": true
-    },
-    {
-      "id": "archdaily",
-      "name": "ArchDaily",
-      "short": "ArchDaily",
-      "url": "https://www.archdaily.com/rss/",
-      "site": "https://www.archdaily.com/",
       "tier": "international",
       "lean": "specialist",
       "specialist": true

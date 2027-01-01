@@ -1,4 +1,4 @@
-/* Urban Pulse — front end.
+/* City Desk — front end.
    No framework, no build step: the whole site is three files and a JSON
    payload, so it cannot rot between deploys.
 

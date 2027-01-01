@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Urban Pulse — feed fetcher.
+City Desk — feed fetcher.
 
 Pulls every feed in sources.json, keeps only what reads as urban news, tags it
 against taxonomy.py, merges with the existing archive and writes
@@ -331,10 +331,14 @@ def process_source(source, cutoff, verbose=False):
 
     health["ok"] = True
     specialist = bool(source.get("specialist"))
+    # A source with a fixed topic is carried whole: no relevance test, and no
+    # per-run cap beyond MAX_PER_FEED, because its feed is not in date order.
+    topic = source.get("topic")
+    max_keep = MAX_PER_FEED if topic else MAX_KEEP_PER_FEED
     articles = []
 
     for node in iter_items(root):
-        if health["seen"] >= MAX_PER_FEED or health["kept"] >= MAX_KEEP_PER_FEED:
+        if health["seen"] >= MAX_PER_FEED or health["kept"] >= max_keep:
             break
         health["seen"] += 1
 
@@ -360,7 +364,9 @@ def process_source(source, cutoff, verbose=False):
         score = verdict["urban"]
         strongest = max(themes.values()) if themes else 0
 
-        if specialist:
+        if topic:
+            pass
+        elif specialist:
             if not themes or score < SPECIALIST_MIN_URBAN:
                 continue
         else:
@@ -381,6 +387,8 @@ def process_source(source, cutoff, verbose=False):
                     continue
 
         top_themes = [t for t, _ in sorted(themes.items(), key=lambda kv: -kv[1])[:3]]
+        if topic:
+            top_themes = [topic] + top_themes[:2]
 
         # A national story that is plainly about one of the two home cities
         # belongs on that city's page, not buried in the national feed.
@@ -519,7 +527,9 @@ def main():
     ok_count = sum(1 for h in health if h["ok"])
     failed = [h for h in health if not h["ok"]]
 
-    existing = load_existing()
+    # Dropping a newsroom from sources.json also clears its archived stories.
+    registered = {s["id"] for s in sources}
+    existing = [a for a in load_existing() if a.get("source") in registered]
     articles = merge(existing, incoming, cutoff)
 
     print(f"  feeds ok         : {ok_count}/{len(sources)}")

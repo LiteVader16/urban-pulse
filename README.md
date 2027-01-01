@@ -1,4 +1,4 @@
-# Urban Pulse
+# City Desk
 
 Urban news from 53 credible newsrooms, sorted by day, place and theme, refreshed
 every four hours. Built for an urban designer who wants to catch up in ten
@@ -11,13 +11,13 @@ minutes rather than scroll five apps.
 ## What it does
 
 Pulls RSS from a fixed list of newsrooms, keeps only the items that read as urban
-news, tags them against a 17-theme taxonomy, and publishes a static page.
+news, tags them against a 18-theme taxonomy, and publishes a static page.
 
 - **Three views** — a day sheet listing one date at a time; a month calendar
   that doubles as a date picker with per-day volume; and *one at a time*, a
   single framed story flipped with the on-screen arrows or the ← → keys
 - **Four places** — Ahmedabad · Bengaluru · India · World
-- **Seventeen themes** in six families — Shelter & Land, Movement, Environment &
+- **Eighteen themes** in six families — Shelter & Land, Movement, Environment &
   Climate, People & Society, Design & Heritage, Tech & Data
 - **Filter by individual newsroom**, grouped by editorial lean
 - **Editorial lean on every story** — left, centre, right or specialist, so you
@@ -99,7 +99,7 @@ editorial orientation, not a quality judgement.
 | **Ahmedabad** | Times of India Ahmedabad, Times of India Gujarat, Indian Express Ahmedabad |
 | **Bengaluru** | Times of India Bengaluru, Indian Express Bangalore, The Hindu Bangalore, Citizen Matters Bengaluru |
 | **India** | The Hindu (national · cities · environment), Indian Express (india · cities), Hindustan Times (india · cities), Times of India, Mint, Economic Times, ET RealEstate, Frontline, The Federal, News18, The News Minute, Mongabay India, Question of Cities, Citizen Matters |
-| **World** | Guardian (cities · environment), New York Times (climate · real estate · New York), The Atlantic, NPR, Grist, BBC, DW, Al Jazeera, The Conversation, Carbon Brief, Wall Street Journal, Financial Times, City Journal, National Review, Reason, Streetsblog, Smart Cities Dive, ArchDaily, Dezeen, Curbed, The Urbanist, Sightline Institute, Dialogue Earth, MIT Technology Review |
+| **World** | Guardian (cities · environment), New York Times (climate · real estate · New York · graphics), The Atlantic, NPR, Grist, BBC, DW, Al Jazeera, The Conversation, Carbon Brief, Wall Street Journal, Financial Times, City Journal, National Review, Reason, Streetsblog, Smart Cities Dive, Dezeen, Curbed, The Urbanist, Sightline Institute, Dialogue Earth, MIT Technology Review |
 
 Spread: **left** Guardian, Grist, Frontline, The Federal · **centre-left** The Hindu,
 NYT, Atlantic, NPR · **centre** BBC, DW, Al Jazeera, Indian Express, HT, TOI ·
@@ -180,6 +180,12 @@ Failures never break a run; the fetcher skips them and carries on.
 `tier` is `ahmedabad` | `bengaluru` | `national` | `international`. Set
 `specialist: true` only when the entire publication is already about cities — it
 lowers the relevance bar substantially.
+
+Add `"topic": "<theme id>"` to carry a whole section unfiltered under one theme.
+NYT Graphics uses this: its pieces are followed for how they are drawn, and
+almost none would pass the city-news test.
+
+Removing a source also clears its stories from the archive on the next run.
 
 ### Paywalls and credentials
 
